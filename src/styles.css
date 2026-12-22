@@ -325,7 +325,9 @@ input[type='search'] {
   gap: 0 20px;
 }
 
+/* relative: sin esto, los textos .oculto (absolutos) se salen del desplazamiento y ensanchan la página en móvil. */
 .tabla-envoltura {
+  position: relative;
   overflow-x: auto;
   margin: 0 -4px;
 }
