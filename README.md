@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" width="72" height="72" alt="">
+
 # Concilia
 
 **Cada movimiento del banco con su factura.** Concilia cruza tu estado de cuenta con tus CFDI y propone qué factura corresponde a cada depósito y a cada cargo:

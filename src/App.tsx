@@ -123,14 +123,7 @@ export function App() {
     <div className="app">
       <header className="cabecera">
         <a className="marca" href="./">
-          <span className="marca__icono" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 7h11" />
-              <path d="M12 4l3 3-3 3" />
-              <path d="M20 17H9" />
-              <path d="M12 14l-3 3 3 3" />
-            </svg>
-          </span>
+          <img className="marca__logo" src="favicon.svg" alt="" width="34" height="34" />
           Concilia
         </a>
         <div className="cabecera__acciones">
