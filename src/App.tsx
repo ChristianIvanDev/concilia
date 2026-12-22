@@ -19,6 +19,10 @@ const LIMITE_BANCO = 10 * 1024 * 1024;
 const LIMITE_FACTURAS = 200 * 1024 * 1024;
 const sinDecisiones = (): Decisiones => ({ manuales: [], rechazos: [] });
 
+// Folio se publica junto a Concilia, así que se enlaza como carpeta vecina; en la raíz (desarrollo) no hay vecina.
+const BASE = import.meta.env.BASE_URL;
+const URL_FOLIO = BASE === '/' ? 'https://christianivandev.github.io/folio/' : `${BASE}../folio/`;
+
 export function App() {
   const [movimientos, setMovimientos] = useState<Movimiento[]>([]);
   const [textoBanco, setTextoBanco] = useState<{ nombre: string; texto: string } | null>(null);
@@ -208,7 +212,7 @@ export function App() {
             <li>
               <strong>No incluye:</strong> estatus de cancelación ante el SAT, nóminas, moneda extranjera en la cuenta ni revisión del sello. Para revisar tus facturas una por
               una está{' '}
-              <a href="https://christianivandev.github.io/folio/" rel="noopener" target="_blank">
+              <a href={URL_FOLIO} rel="noopener" target="_blank">
                 Folio
               </a>
               .
