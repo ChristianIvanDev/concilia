@@ -3,6 +3,7 @@ import type { Movimiento } from '../core/banco';
 import { puntuar, type Esperado, type Par, type Resultado } from '../core/concilia';
 import { fechaLarga } from '../core/fechas';
 import { pesos } from '../formato';
+import { Deslizable } from './Deslizable';
 
 type Filtro = 'todos' | 'revisar' | 'sinpar' | 'conciliados';
 
@@ -64,7 +65,7 @@ export function Movimientos({ movimientos, r, confirmar, descartar, emparejar }:
           </button>
         ))}
       </div>
-      <div className="tabla-envoltura">
+      <Deslizable nombre="Movimientos del estado de cuenta">
         <table className="tabla tabla--datos">
           <caption className="oculto">Cada movimiento del estado de cuenta con los comprobantes que le corresponden</caption>
           <thead>
@@ -156,7 +157,7 @@ export function Movimientos({ movimientos, r, confirmar, descartar, emparejar }:
             })}
           </tbody>
         </table>
-      </div>
+      </Deslizable>
       {visibles.length === 0 && <p className="bloque__nota">No hay movimientos en esta vista.</p>}
     </section>
   );
@@ -169,7 +170,7 @@ export function Pendientes({ r }: { r: Resultado }) {
     <section className="bloque" aria-labelledby="pendientes-titulo">
       <h2 id="pendientes-titulo">Facturas sin movimiento</h2>
       <p className="bloque__nota">Comprobantes del periodo que no aparecen en el estado de cuenta.</p>
-      <div className="tabla-envoltura">
+      <Deslizable nombre="Facturas sin movimiento">
         <table className="tabla tabla--datos">
           <caption className="oculto">Facturas y complementos sin movimiento bancario</caption>
           <thead>
@@ -198,7 +199,7 @@ export function Pendientes({ r }: { r: Resultado }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </Deslizable>
     </section>
   );
 }
